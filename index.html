@@ -5,37 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Junhyeok Choi is a Combined MS/PhD student at Seoul National University (PI Lab) and a Research Associate at Maum.ai WoRV. He works on world models, control harnesses and evaluation for robot learning."
+      content="Junhyeok Choi is a Combined MS/PhD student at Seoul National University (PI Lab) and a Research Associate at Maum.ai WoRV. He works on embodied AI: world models, multi-robot control and reinforcement learning for robots."
     >
     <meta property="og:title" content="Junhyeok Choi">
     <meta
       property="og:description"
-      content="World models, control harnesses and evaluation for robot learning. Combined MS/PhD student at Seoul National University, Research Associate at Maum.ai WoRV."
+      content="Embodied AI: world models, multi-robot control and reinforcement learning for robots. Combined MS/PhD student at Seoul National University, Research Associate at Maum.ai WoRV."
     >
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://acensia.github.io/">
     <meta property="og:image" content="https://acensia.github.io/assets/profile.jpg">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070B11">
     <title>Junhyeok Choi</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     >
     <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <div class="hud-top">
+      <span>SNU PI Lab / Maum.ai WoRV</span>
+      <span class="hud-loc"><span class="hud-coord">Seoul 37.46&deg;N 126.95&deg;E</span> <span id="kst">KST, UTC+9</span></span>
+    </div>
+
     <main class="page">
       <!-- Intro -->
       <section class="intro">
         <div class="intro-text">
-          <p class="eyebrow">Seoul National University, PI Lab / Maum.ai WoRV</p>
           <h1>Junhyeok Choi</h1>
           <p class="thesis">
-            I study how a learned model gets from a predicted future to a dependable action on a
-            real robot.
+            I work on embodied AI: world models, multi-robot control, and reinforcement learning
+            for robots that act in the real world.
           </p>
           <p>
             I am a Combined MS/PhD student at <a href="https://www.snu.ac.kr/">Seoul National
@@ -67,58 +73,59 @@
       <section id="interests">
         <h2>Research interests</h2>
         <p class="section-note">
-          My interests follow one loop. A model imagines what will happen, a body acts on it, and
-          an evaluation measures the gap. The figure runs that loop on a toy robot.
+          My interests start wide. I work across four areas of embodied AI and look for the
+          problems where they meet. Select an area and the arm brings its core to the projector.
         </p>
 
-        <figure class="rollout" id="rollout">
+        <div class="workshop" id="workshop">
           <canvas
-            id="rollout-canvas"
+            id="workshop-canvas"
             role="img"
-            aria-label="Animated figure. A small robot drives toward a goal. Dashed blue lines fan out ahead of it: the futures its model imagines. A solid dark line behind it is the path it executed. Short orange ticks join the two and show the residual between forecast and reality."
+            aria-label="Animated workshop scene. A red and gold robot arm picks one of four cores from a tray and sets it on a projector pad. The pad projects a rotating wireframe hologram of the selected research area."
           ></canvas>
-          <figcaption>
-            The model imagines several futures and commits to one. The body executes it with lag
-            and drift the model does not know about. The ticks between the two paths are the
-            residual, and they reset each time the model replans.
-            <span class="pointer-hint">Move the pointer over the figure to set the goal.</span>
-          </figcaption>
-        </figure>
+          <p class="workshop-hint">Drag the hologram to turn it. Select a core in the tray or a card below to change the projection.</p>
+        </div>
 
         <div class="interests">
-          <article class="interest" data-mark="imagine">
-            <span class="swatch swatch-imagine" aria-hidden="true"></span>
-            <p class="stage">Imagine</p>
-            <h3>World models for robots</h3>
+          <article class="interest" data-tag="Multi-agent world models">
+            <header><span class="num">01</span><span class="state" aria-hidden="true"></span></header>
+            <h3><button type="button" class="pick">Multi-agent world models</button></h3>
             <p>
-              Learned models that forecast what a robot's actions will do to a scene. I am
-              interested in what makes those forecasts usable for decisions: planning, monitoring
-              a policy while it runs, and scenes shared by several robots or bodies.
+              World models that simulate a scene with more than one actor in it. Most learned
+              simulators follow a single robot's view. I am interested in models that keep several
+              robots, and the people around them, consistent in one predicted world.
             </p>
           </article>
 
-          <article class="interest" data-mark="act">
-            <span class="swatch swatch-act" aria-hidden="true"></span>
-            <p class="stage">Act</p>
-            <h3>The harness between model and body</h3>
+          <article class="interest" data-tag="World-action + harness">
+            <header><span class="num">02</span><span class="state" aria-hidden="true"></span></header>
+            <h3><button type="button" class="pick">World-action models and the physical harness</button></h3>
             <p>
-              A policy's output passes through controllers, timing, calibration and safety limits
-              before anything moves. I work on that layer: robot abstraction, control interfaces,
-              and agentic harnesses that let VLAs and reasoning models sense and act on hardware.
+              Models that predict what happens next and act on that prediction, and the layer that
+              turns their output into motion: controllers, timing, calibration and safety limits.
+              A predicted future is only useful if the body can follow it.
             </p>
             <p class="related">See <a href="#ral">RAL: Robot Abstraction Layer</a></p>
           </article>
 
-          <article class="interest" data-mark="measure">
-            <span class="swatch swatch-measure" aria-hidden="true"></span>
-            <p class="stage">Measure</p>
-            <h3>Evaluation that holds up on real robots</h3>
+          <article class="interest" data-tag="Multi-body control">
+            <header><span class="num">03</span><span class="state" aria-hidden="true"></span></header>
+            <h3><button type="button" class="pick">Hierarchical multi-body control</button></h3>
             <p>
-              Benchmark scores and real-robot outcomes often disagree. I study what manipulation
-              benchmarks measure, and evaluators such as simulators and world models whose
-              verdicts can be checked against real results.
+              A slow planner that reasons and fast controllers that move, extended from one robot
+              to a team. I am interested in how one high-level model can direct several bodies,
+              such as arms, quadrupeds and humanoids, on a shared task.
             </p>
-            <p class="related">See <a href="#benchmarks">Robot Manipulation Benchmarks</a></p>
+          </article>
+
+          <article class="interest" data-tag="RL for VLA + reasoning">
+            <header><span class="num">04</span><span class="state" aria-hidden="true"></span></header>
+            <h3><button type="button" class="pick">RL for VLAs and reasoning models</button></h3>
+            <p>
+              Reinforcement learning as the way a pretrained robot model keeps improving from its
+              own results. That covers the actions a vision-language-action model outputs and the
+              reasoning that chooses what to do next.
+            </p>
           </article>
         </div>
       </section>
@@ -284,6 +291,6 @@
         <p>Last updated December 2026.</p>
       </footer>
     </main>
-    <script src="rollout.js" defer></script>
+    <script src="workshop.js" defer></script>
   </body>
 </html>

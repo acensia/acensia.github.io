@@ -1,38 +1,23 @@
-/* Tokens are shared with the benchmark report under /benchmark so the two read as one site.
+/* A dark workshop with a holographic display. One theme, by choice.
    Layout: one column, 880px, with a mono margin column for dates and labels.
-   Three marks carry the research interests everywhere on the page:
-   dashed blue = imagined, solid ink = executed, orange ticks = residual. */
+   Cyan is anything projected, gold is anything physical or selected, red is the arm. */
 :root {
-  --bg: #ECEFF2;
-  --surface: #FFFFFF;
-  --ink: #15202B;
-  --muted: #586775;
-  --line: #D2D9DF;
-  --grid: #EEF1F4;
-  --accent: #1F4FD0;
-  --imagine: #1F4FD0;
-  --measure: #B8430B;
-  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --bg: #070B11;
+  --panel: #0B121A;
+  --line: #1D2B3A;
+  --ink: #E4EDF5;
+  --text: #B9C7D4;
+  --muted: #7F93A6;
+  --holo: #6FE3FF;
+  --gold: #F0B243;
+  --red: #B3262D;
+  --steel: #B4C2CF;
+  --font-display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --col: 168px;
   --gap: 20px;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0F151B;
-    --surface: #161E27;
-    --ink: #E6EBF0;
-    --muted: #9AA7B4;
-    --line: #2A3642;
-    --grid: #1B242E;
-    --accent: #8CACFF;
-    --imagine: #8CACFF;
-    --measure: #FF9A62;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 * {
@@ -42,42 +27,87 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
 }
 
+/* Blueprint grid behind the top of the page, fading out before the lists begin */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  background:
+    radial-gradient(900px 420px at 72% 0%, rgba(111, 227, 255, 0.10), transparent 70%),
+    linear-gradient(rgba(111, 227, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(111, 227, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+  pointer-events: none;
+}
+
 ::selection {
-  background: var(--imagine);
-  color: var(--surface);
+  background: var(--holo);
+  color: var(--bg);
+}
+
+.hud-top,
+.page {
+  position: relative;
+  margin: 0 auto;
+  max-width: 880px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-top #kst {
+  color: var(--holo);
+  margin-left: 10px;
 }
 
 .page {
-  margin: 0 auto;
-  max-width: 880px;
-  padding: 56px 24px 64px;
+  padding-top: 32px;
+  padding-bottom: 64px;
 }
 
 a {
-  color: var(--accent);
+  color: var(--holo);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--holo) 40%, transparent);
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 
 a:hover {
+  color: var(--gold);
   text-decoration-color: currentColor;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--holo);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -85,70 +115,113 @@ a:focus-visible {
 h1,
 h2,
 h3 {
+  color: var(--ink);
+  font-family: var(--font-display);
   text-wrap: balance;
 }
 
 h1 {
-  font-family: var(--font-display);
-  font-size: 3rem;
+  font-size: 3.1rem;
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.01em;
-  margin: 0 0 14px;
+  letter-spacing: 0.01em;
+  margin: 0 0 16px;
+  text-shadow: 0 0 28px rgba(111, 227, 255, 0.28);
 }
 
 h2 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--holo);
+  font-size: 1.02rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
   line-height: 1.2;
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 6px;
-  margin: 60px 0 18px;
+  text-transform: uppercase;
+  margin: 64px 0 20px;
   scroll-margin-top: 24px;
 }
 
+h2::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 16px;
+  background: var(--gold);
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line) 60%, transparent);
+}
+
 h3 {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.3;
   margin: 0 0 8px;
+}
+
+/* Keep the workshop scene on the first screen */
+#interests h2 {
+  margin-top: 44px;
 }
 
 section p {
   margin: 0 0 14px;
 }
 
-/* Intro: bio text with photo on the right */
+/* Intro: bio text with the photo on the right */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr) 196px;
   gap: 40px;
   align-items: start;
 }
 
-.eyebrow,
-.stage,
-.pub-kind,
-.date {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.eyebrow {
-  color: var(--muted);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin: 0 0 10px;
-}
-
 .thesis {
-  font-size: 1.3rem;
+  color: var(--ink);
+  font-size: 1.25rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
   text-wrap: balance;
   margin: 0 0 20px;
+}
+
+.intro-photo {
+  position: relative;
+  padding: 8px;
+}
+
+.intro-photo::before,
+.intro-photo::after,
+.workshop::before,
+.workshop::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--holo);
+  pointer-events: none;
+}
+
+.intro-photo::before,
+.workshop::before {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.intro-photo::after,
+.workshop::after {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
 }
 
 .intro-photo img,
@@ -157,11 +230,11 @@ section p {
   width: 180px;
   height: 220px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .photo-placeholder {
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--line);
   color: var(--muted);
   display: flex;
@@ -186,85 +259,141 @@ section p {
   max-width: 68ch;
 }
 
-/* Research interests: the figure, then one column per mark */
-.rollout {
-  margin: 20px 0 0;
-  background: var(--surface);
+/* The workshop scene. Hidden when scripts are off: the cards below carry the content. */
+.workshop {
+  display: none;
+  position: relative;
+  margin-top: 20px;
+  padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 70% 100%, rgba(111, 227, 255, 0.09), transparent 70%),
+    var(--panel);
 }
 
-.rollout canvas {
+.js .workshop {
+  display: block;
+}
+
+.workshop::before,
+.workshop::after {
+  border-color: var(--gold);
+  margin: -1px;
+}
+
+.workshop canvas {
   display: block;
   width: 100%;
-  height: 260px;
+  aspect-ratio: 832 / 380;
   touch-action: pan-y;
 }
 
-.rollout figcaption {
+.workshop-hint {
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   line-height: 1.5;
-  padding: 12px 16px;
+  margin: 6px 0 0;
+  padding: 9px 10px 4px;
 }
 
-.rollout.is-static .pointer-hint {
+.workshop.is-static .workshop-hint {
   display: none;
 }
 
 .interests {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.interest {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px 18px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.js .interest:hover {
+  border-color: color-mix(in srgb, var(--holo) 45%, var(--line));
+}
+
+.interest.is-queued {
+  border-color: color-mix(in srgb, var(--gold) 60%, var(--line));
+}
+
+.interest.is-active {
+  border-color: var(--holo);
+  box-shadow: inset 0 0 32px rgba(111, 227, 255, 0.08), 0 0 0 1px rgba(111, 227, 255, 0.18);
+}
+
+.interest:has(.pick:focus-visible) {
+  outline: 2px solid var(--holo);
+  outline-offset: 2px;
+}
+
+.interest header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  min-height: 1.3em;
+}
+
+.interest .num {
+  color: var(--gold);
+}
+
+.interest .state {
+  color: var(--holo);
+  text-transform: uppercase;
+}
+
+.interest.is-queued .state {
+  color: var(--gold);
+}
+
+.pick {
+  all: unset;
+  color: inherit;
+  font: inherit;
+}
+
+.js .pick {
+  cursor: pointer;
+}
+
+/* The whole card is the click target for its button */
+.js .pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .interest p {
-  color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   margin: 0 0 8px;
 }
 
-.swatch {
-  display: block;
-  height: 10px;
-  margin-bottom: 12px;
-}
-
-.swatch-imagine {
-  background: repeating-linear-gradient(90deg, var(--imagine) 0 7px, transparent 7px 12px)
-    center / 100% 2px no-repeat;
-}
-
-.swatch-act {
-  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
-}
-
-.swatch-measure {
-  background: repeating-linear-gradient(90deg, var(--measure) 0 2px, transparent 2px 7px);
-}
-
-.interest .stage {
-  color: var(--ink);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 4px;
-}
-
-.interest[data-mark="imagine"] .stage {
-  color: var(--imagine);
-}
-
-.interest[data-mark="measure"] .stage {
-  color: var(--measure);
+.interest p:last-child {
+  margin-bottom: 0;
 }
 
 .interest .related {
   font-size: 0.88rem;
-  margin: 10px 0 0;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.interest .related a {
+  position: relative;
+  z-index: 1;
 }
 
 /* News and CV lists share the mono margin column */
@@ -282,6 +411,17 @@ section p {
 .news li,
 .cv-list li {
   display: contents;
+}
+
+.cv-list strong,
+.pub-title {
+  color: var(--ink);
+}
+
+.date,
+.pub-kind {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .date {
@@ -312,16 +452,14 @@ section p {
 }
 
 .pub:target .pub-title {
-  background: color-mix(in srgb, var(--imagine) 14%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--imagine) 14%, transparent);
-  border-radius: 2px;
+  color: var(--gold);
 }
 
 .pub-kind {
   color: var(--muted);
   display: flex;
   flex-direction: column;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0;
@@ -356,7 +494,6 @@ section p {
 }
 
 .pub-desc {
-  color: var(--muted);
   font-size: 0.95rem;
   margin: 8px 0 6px;
 }
@@ -392,23 +529,29 @@ footer {
   padding-top: 16px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 footer p {
   margin: 0;
 }
 
-@media (max-width: 760px) {
-  .interests {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
 @media (max-width: 640px) {
+  .hud-top,
   .page {
-    padding: 32px 18px 48px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hud-coord {
+    display: none;
+  }
+
+  .page {
+    padding-top: 28px;
+    padding-bottom: 48px;
   }
 
   h1 {
@@ -420,16 +563,17 @@ footer p {
   }
 
   .thesis {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 
   .intro {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
   }
 
   .intro-photo {
     order: -1;
+    width: max-content;
   }
 
   .intro-photo img,
@@ -438,8 +582,12 @@ footer p {
     height: 162px;
   }
 
-  .rollout canvas {
-    height: 220px;
+  .workshop canvas {
+    aspect-ratio: 560 / 400;
+  }
+
+  .interests {
+    grid-template-columns: 1fr;
   }
 
   .news,
@@ -491,5 +639,10 @@ footer p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  a,
+  .interest {
+    transition: none;
   }
 }
