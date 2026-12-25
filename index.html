@@ -5,9 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Junhyeok Choi — Combined MS/PhD student at Seoul National University. Former software engineer. Research on intelligent systems and systems for AI."
+      content="Junhyeok Choi is a Combined MS/PhD student at Seoul National University (PI Lab) and a Research Associate at Maum.ai WoRV. He works on world models, control harnesses and evaluation for robot learning."
     >
+    <meta property="og:title" content="Junhyeok Choi">
+    <meta
+      property="og:description"
+      content="World models, control harnesses and evaluation for robot learning. Combined MS/PhD student at Seoul National University, Research Associate at Maum.ai WoRV."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://acensia.github.io/">
+    <meta property="og:image" content="https://acensia.github.io/assets/profile.jpg">
+    <meta name="color-scheme" content="light dark">
     <title>Junhyeok Choi</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap"
+    >
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -15,7 +31,12 @@
       <!-- Intro -->
       <section class="intro">
         <div class="intro-text">
+          <p class="eyebrow">Seoul National University, PI Lab / Maum.ai WoRV</p>
           <h1>Junhyeok Choi</h1>
+          <p class="thesis">
+            I study how a learned model gets from a predicted future to a dependable action on a
+            real robot.
+          </p>
           <p>
             I am a Combined MS/PhD student at <a href="https://www.snu.ac.kr/">Seoul National
             University</a>, where I am a member of PI Lab, and a Research Associate at
@@ -23,22 +44,82 @@
           </p>
           <p>
             Before graduate school, I worked at Maum.ai as a software engineer and robotics &amp;
-            AI researcher, including leading the robot development team. My research interest is
-            in making learning-based systems more capable and dependable in real technical
-            workflows, and in the software architecture and tooling that shape what researchers
-            can build reliably.
+            AI researcher, and led its robot development team. Building software that robot fleets
+            depend on shaped how I look at robot learning. The model matters, and so do the layer
+            that carries its output to the motors and the evaluation that tells us whether any of
+            it works.
           </p>
           <p class="links">
-            <a href="mailto:acensia@snu.ac.kr">Email</a> &nbsp;/&nbsp;
-            <a href="#">CV</a> &nbsp;/&nbsp;
-            <a href="https://scholar.google.com/">Google Scholar</a> &nbsp;/&nbsp;
-            <a href="https://github.com/acensia">GitHub</a> &nbsp;/&nbsp;
+            <a href="mailto:acensia@snu.ac.kr">Email</a>
+            <a href="#">CV</a>
+            <a href="https://scholar.google.com/">Google Scholar</a>
+            <a href="https://github.com/acensia">GitHub</a>
             <a href="https://www.linkedin.com/in/junhyeok-choi-54216425a/">LinkedIn</a>
           </p>
         </div>
         <div class="intro-photo">
-          <img src="assets/profile.jpg" alt="Photo of Junhyeok Choi"
+          <img src="assets/profile.jpg" alt="Photo of Junhyeok Choi" width="180" height="220"
                onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'photo-placeholder',textContent:'photo'}))">
+        </div>
+      </section>
+
+      <!-- Research interests -->
+      <section id="interests">
+        <h2>Research interests</h2>
+        <p class="section-note">
+          My interests follow one loop. A model imagines what will happen, a body acts on it, and
+          an evaluation measures the gap. The figure runs that loop on a toy robot.
+        </p>
+
+        <figure class="rollout" id="rollout">
+          <canvas
+            id="rollout-canvas"
+            role="img"
+            aria-label="Animated figure. A small robot drives toward a goal. Dashed blue lines fan out ahead of it: the futures its model imagines. A solid dark line behind it is the path it executed. Short orange ticks join the two and show the residual between forecast and reality."
+          ></canvas>
+          <figcaption>
+            The model imagines several futures and commits to one. The body executes it with lag
+            and drift the model does not know about. The ticks between the two paths are the
+            residual, and they reset each time the model replans.
+            <span class="pointer-hint">Move the pointer over the figure to set the goal.</span>
+          </figcaption>
+        </figure>
+
+        <div class="interests">
+          <article class="interest" data-mark="imagine">
+            <span class="swatch swatch-imagine" aria-hidden="true"></span>
+            <p class="stage">Imagine</p>
+            <h3>World models for robots</h3>
+            <p>
+              Learned models that forecast what a robot's actions will do to a scene. I am
+              interested in what makes those forecasts usable for decisions: planning, monitoring
+              a policy while it runs, and scenes shared by several robots or bodies.
+            </p>
+          </article>
+
+          <article class="interest" data-mark="act">
+            <span class="swatch swatch-act" aria-hidden="true"></span>
+            <p class="stage">Act</p>
+            <h3>The harness between model and body</h3>
+            <p>
+              A policy's output passes through controllers, timing, calibration and safety limits
+              before anything moves. I work on that layer: robot abstraction, control interfaces,
+              and agentic harnesses that let VLAs and reasoning models sense and act on hardware.
+            </p>
+            <p class="related">See <a href="#ral">RAL: Robot Abstraction Layer</a></p>
+          </article>
+
+          <article class="interest" data-mark="measure">
+            <span class="swatch swatch-measure" aria-hidden="true"></span>
+            <p class="stage">Measure</p>
+            <h3>Evaluation that holds up on real robots</h3>
+            <p>
+              Benchmark scores and real-robot outcomes often disagree. I study what manipulation
+              benchmarks measure, and evaluators such as simulators and world models whose
+              verdicts can be checked against real results.
+            </p>
+            <p class="related">See <a href="#benchmarks">Robot Manipulation Benchmarks</a></p>
+          </article>
         </div>
       </section>
 
@@ -46,10 +127,10 @@
       <section>
         <h2>News</h2>
         <ul class="news">
-          <li><span class="date">Sep 2026</span> Started the Combined MS/PhD program at Seoul National University.</li>
-          <li><span class="date">Jul 2026</span> Joined Maum.ai WoRV (Frontier Lab) as a Research Associate.</li>
-          <li><span class="date">Nov 2025</span> Started as a visiting intern at PI Lab, SNU.</li>
-          <!-- Add new items at the top: <li><span class="date">Mon YYYY</span> ...</li> -->
+          <li><span class="date">Sep 2026</span> <span>Started the Combined MS/PhD program at Seoul National University.</span></li>
+          <li><span class="date">Jul 2026</span> <span>Joined Maum.ai WoRV (Frontier Lab) as a Research Associate.</span></li>
+          <li><span class="date">Nov 2025</span> <span>Started as a visiting intern at PI Lab, SNU.</span></li>
+          <!-- Add new items at the top: <li><span class="date">Mon YYYY</span> <span>...</span></li> -->
         </ul>
       </section>
 
@@ -61,6 +142,7 @@
         </p>
 
         <div class="pub">
+          <p class="pub-kind"><span class="date">2026</span> Paper</p>
           <div class="pub-body">
             <span class="pub-title">Mine-JEPA: In-Domain Self-Supervised Learning for Mine-Like Object Classification in Side-Scan Sonar</span>
             <span class="pub-authors">Taeyoun Kwon, Youngwon Choi, Hyeonyu Kim, Myeongkyun Cho, <strong>Junhyeok Choi</strong>, Moon Hwan Kim</span>
@@ -72,39 +154,60 @@
               fine-tuned DINOv3 foundation model on mine vs. non-mine and three-class mine-like
               object classification, with a compact ViT-Tiny backbone using 4&times; fewer parameters.
             </p>
-            <span class="pub-links">[<a href="https://arxiv.org/abs/2604.00383">arXiv</a>]</span>
+            <span class="pub-links"><a href="https://arxiv.org/abs/2604.00383">arXiv</a></span>
           </div>
         </div>
-        </div>
 
-        <div class="pub">
+        <div class="pub" id="ral">
+          <p class="pub-kind"><span class="date">2025–2026</span> System</p>
           <div class="pub-body">
             <span class="pub-title">RAL: Robot Abstraction Layer</span>
             <span class="pub-authors"><strong>Junhyeok Choi</strong>, Maum.ai robot development team</span>
-            <span class="pub-venue">Maum.ai, 2025–2026 — proprietary, in production use</span>
+            <span class="pub-venue">Maum.ai, proprietary, in production use</span>
             <p class="pub-desc">
               Robot fleets are built from hardware with different sensors, control stacks, and
               vendor protocols, so application logic tends to become tied to a single robot model.
               RAL is a unified control interface and background service that lets the same
-              high-level code run across quadrupeds from multiple vendors, while centrally managing 
-              command and control-session lifecycles so behavior stays predictable and safe. It 
-              serves as the common foundation for the company&rsquo;s robot intelligence and 
+              high-level code run across quadrupeds from multiple vendors, while centrally managing
+              command and control-session lifecycles so behavior stays predictable and safe. It
+              serves as the common foundation for the company&rsquo;s robot intelligence and
               fleet-management applications.
             </p>
           </div>
         </div>
+
+        <div class="pub" id="benchmarks">
+          <p class="pub-kind"><span class="date">2026</span> Survey</p>
+          <div class="pub-body">
+            <span class="pub-title">Robot Manipulation Benchmarks</span>
+            <span class="pub-authors"><strong>Junhyeok Choi</strong></span>
+            <span class="pub-venue">Browsable catalog, October 2026, in English and Korean</span>
+            <p class="pub-desc">
+              A catalog of 320 benchmarks for robot manipulation: physical benchmarks, hosted
+              platforms, competitions, proxy evaluators checked against real robots, and the
+              simulation benchmarks that VLA papers report on. Each entry says what it evaluates
+              and which evaluation problem it sets out to fix.
+            </p>
+            <span class="pub-links">
+              <a href="benchmark/">catalog</a>
+              <a href="https://github.com/acensia/awesome-mani-benchmark">code</a>
+            </span>
+          </div>
         </div>
 
-        <div class="pub">
+        <div class="pub" id="world-patrol">
+          <p class="pub-kind"><span class="date">2026</span> Open source</p>
           <div class="pub-body">
-            <span class="pub-title">Open-source tool, library, or experiment</span>
+            <span class="pub-title">world-patrol: agents that audit a simulated world</span>
             <span class="pub-authors"><strong>Junhyeok Choi</strong></span>
-            <span class="pub-venue">Personal project</span>
+            <span class="pub-venue">Plugin for KO-OP Korea, an open-source browser open world built from public data</span>
             <p class="pub-desc">
-              One or two sentences on why it exists, what you learned, and how it connects to your
-              research direction.
+              A simulated world is only useful if it matches the real one. world-patrol lets coding
+              agents walk the world at eye level like a citizen, record what is built wrong, check
+              each finding against real sources, and open fix pull requests that carry the evidence
+              and before/after captures.
             </p>
-            <span class="pub-links">[<a href="#">code</a>]</span>
+            <span class="pub-links"><a href="https://github.com/acensia/world-patrol">code</a></span>
           </div>
         </div>
       </section>
@@ -115,15 +218,15 @@
         <ul class="cv-list">
           <li>
             <span class="date">Sep 2026 – present</span>
-            <span><strong>Seoul National University</strong> — Combined MS/PhD program</span>
+            <span><strong>Seoul National University</strong> <span class="role">Combined MS/PhD program</span></span>
           </li>
           <li>
             <span class="date">Mar 2017 – Feb 2022</span>
-            <span><strong>Seoul National University</strong> — B.S. in Electrical and Computer Engineering</span>
+            <span><strong>Seoul National University</strong> <span class="role">B.S. in Electrical and Computer Engineering</span></span>
           </li>
           <li>
             <span class="date">Apr 2023 – Nov 2023</span>
-            <span><strong>Microsoft AI School</strong> — 2nd cohort</span>
+            <span><strong>Microsoft AI School</strong> <span class="role">2nd cohort</span></span>
           </li>
         </ul>
       </section>
@@ -134,20 +237,20 @@
         <ul class="cv-list">
           <li>
             <span class="date">Jul 2026 – present</span>
-            <span><strong>Maum.ai WoRV (Frontier Lab)</strong> — Research Associate</span>
+            <span><strong>Maum.ai WoRV (Frontier Lab)</strong> <span class="role">Research Associate</span></span>
           </li>
           <li>
             <span class="date">Nov 2025 – Aug 2026</span>
-            <span><strong>PI Lab, Seoul National University</strong> — Visiting Intern</span>
+            <span><strong>PI Lab, Seoul National University</strong> <span class="role">Visiting Intern</span></span>
           </li>
           <li>
             <span class="date">Jul 2024 – Jun 2026</span>
             <span>
-              <strong>Maum.ai</strong> — Software Engineer &amp; AI Researcher
+              <strong>Maum.ai</strong> <span class="role">Software Engineer &amp; AI Researcher</span>
               <ul class="sub-roles">
-                <li><span class="date">Aug 2025 – Jun 2026</span> Robotics &amp; AI Researcher</li>
-                <li><span class="date">Jan 2025 – Aug 2025</span> Robot Dev Team Leader</li>
-                <li><span class="date">Jul 2024 – Jun 2026</span> Software Engineer</li>
+                <li><span class="date">Aug 2025 – Jun 2026</span> <span>Robotics &amp; AI Researcher</span></li>
+                <li><span class="date">Jan 2025 – Aug 2025</span> <span>Robot Dev Team Leader</span></li>
+                <li><span class="date">Jul 2024 – Jun 2026</span> <span>Software Engineer</span></li>
               </ul>
             </span>
           </li>
@@ -161,24 +264,26 @@
           <li>
             <span class="date">Jan 2026</span>
             <span>
-              <strong>NVIDIA Certified Professional: Agentic AI</strong> — NVIDIA
-              (expires Jan 2028)
-              [<a href="https://www.credly.com/badges/59036822-4ac5-4902-99d3-666c915a8a8b/linked_in_profile">credential</a>]
+              <strong>NVIDIA Certified Professional: Agentic AI</strong>
+              <span class="role">NVIDIA, expires Jan 2028</span>
+              <a class="cred" href="https://www.credly.com/badges/59036822-4ac5-4902-99d3-666c915a8a8b/linked_in_profile">credential</a>
             </span>
           </li>
           <li>
             <span class="date">Nov 2025</span>
             <span>
-              <strong>NVIDIA Isaac for Accelerated Robotics</strong> — NVIDIA
-              [<a href="https://learn.nvidia.com/certificates?id=frjce0EjQF2CbDpdVy8xpg">certificate</a>]
+              <strong>NVIDIA Isaac for Accelerated Robotics</strong>
+              <span class="role">NVIDIA</span>
+              <a class="cred" href="https://learn.nvidia.com/certificates?id=frjce0EjQF2CbDpdVy8xpg">certificate</a>
             </span>
           </li>
         </ul>
       </section>
 
       <footer>
-        <p>Last updated September 2026.</p>
+        <p>Last updated December 2026.</p>
       </footer>
     </main>
+    <script src="rollout.js" defer></script>
   </body>
 </html>
