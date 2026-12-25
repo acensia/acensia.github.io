@@ -51,6 +51,7 @@
   var holo = { index: 0, on: true, k: 0, since: 0 };
   var yaw = 0.7, yawVel = 0.32, dragging = false, dragX = 0, dragV = 0;
   var lastUser = -1e9;
+  var hovering = false;
   var cyw = 1, syw = 0, cp = Math.cos(PITCH), sp = Math.sin(PITCH);
 
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -576,6 +577,7 @@
     ctx.closePath();
     ctx.fillStyle = g;
     ctx.fill();
+    if (easy()) { ctx.restore(); return; }               // lighter levels keep the beam and drop its detail
     ctx.clip();
     ctx.strokeStyle = rgba(colors.holo, 0.07 * k);       // scan lines drifting up the beam
     ctx.lineWidth = 1;
@@ -643,7 +645,7 @@
       var alpha = st.a * clamp(1 - (depth + 1) * 0.28, 0.42, 1) * reveal * flicker;
       if (alpha <= 0.004) continue;
       ctx.strokeStyle = colors[st.c];
-      if (st.glow) {
+      if (st.glow && !easy()) {                           // the soft second stroke is the costly half
         ctx.globalAlpha = alpha * 0.16;
         ctx.lineWidth = st.w + 3.4;
         strokeShape(pts, sh.c);
@@ -797,10 +799,13 @@
     label('GRIP ' + hand, 25, 67, 10.5, colors.muted, 'left');
   }
 
+  // At the lite and off levels (factory/boot.js) this scene runs at half the frame rate.
+  function easy() { return !!window.__fx && window.__fx.level !== 'full'; }
+
   // What the 3D overlay (factory/main.js) needs to stand a real arm in this scene.
   var shared = { where: where };
   function share() {
-    var idle = !busy && !reduceQuery.matches ? 1 : 0;
+    var idle = !busy && !reduceQuery.matches && !easy() ? 1 : 0;
     shared.canvas = canvas; shared.u = u; shared.where = where; shared.slots = slots;
     shared.Sx = S.x; shared.Sy = S.y; shared.L1 = L1; shared.L2 = L2; shared.GRIP = GRIP;
     shared.a1 = arm.a1 + idle * 0.02 * Math.sin(time * 0.9);
@@ -843,12 +848,13 @@
       yaw += yawVel * dt;
     }
     // Left alone, the arm works through the four areas in turn.
-    if (!busy && holo.on && time - holo.since > 12 && time - lastUser > 30) select((onPad + 1) % N, false);
+    if (!busy && holo.on && time - holo.since > (easy() ? 30 : 12) && time - lastUser > 30) select((onPad + 1) % N, false);
   }
 
   function frame(now) {
     rafId = 0;
     if (!lastFrame) lastFrame = now;
+    if (easy() && now - lastFrame < 45) { schedule(); return; }      // about 20 frames a second
     var dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     update(dt);
@@ -856,8 +862,16 @@
     schedule();
   }
 
+  // At the off level the scene holds still until something happens: a selection, a drag, or the
+  // pointer resting on it. Nothing is drawn in between.
+  function resting() {
+    return !!window.__fx && window.__fx.level === 'off' && !busy && !cur && !queue.length && !dragging && !hovering &&
+      (holo.on ? holo.k >= 1 : holo.k <= 0) && Math.abs(yawVel - 0.32) < 0.03;
+  }
+
   function schedule() {
     if (rafId || reduceQuery.matches || !visible || document.hidden || !S) return;
+    if (resting()) { lastFrame = 0; return; }
     rafId = requestAnimationFrame(frame);
   }
 
@@ -906,9 +920,16 @@
     if (overHologram(p) && holo.k > 0.5) {
       dragging = true; dragX = e.clientX; dragV = 0;
       lastUser = time;
+      schedule();
       if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = 'grabbing';
     }
+  });
+  canvas.addEventListener('pointerenter', function () { hovering = true; schedule(); });
+  canvas.addEventListener('pointerleave', function () { hovering = false; });
+  window.addEventListener('fx:level', function () {
+    // After the overlay has reacted: it decides whether the arm here is drawn in 2D.
+    setTimeout(function () { lastFrame = 0; draw(); schedule(); }, 0);
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!S) return;

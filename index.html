@@ -34,7 +34,15 @@
   <body>
     <div class="hud-top">
       <span>SNU PI Lab / Maum.ai WoRV</span>
-      <span class="hud-loc"><span class="hud-coord">Seoul 37.46&deg;N 126.95&deg;E</span> <span id="kst">KST, UTC+9</span></span>
+      <span class="hud-loc">
+        <span class="fx-switch" role="group" aria-label="3D effects">
+          <span class="fx-label" aria-hidden="true">FX</span>
+          <button type="button" data-fx="full" aria-pressed="false">Full</button>
+          <button type="button" data-fx="lite" aria-pressed="false">Lite</button>
+          <button type="button" data-fx="off" aria-pressed="false">Off</button>
+        </span>
+        <span class="hud-coord">Seoul 37.46&deg;N 126.95&deg;E</span> <span id="kst">KST, UTC+9</span>
+      </span>
     </div>
 
     <main class="page">
@@ -295,6 +303,6 @@
       </footer>
     </main>
     <script src="workshop.js" defer></script>
-    <script type="module" src="factory/main.js"></script>
+    <script src="factory/boot.js" defer></script>
   </body>
 </html>

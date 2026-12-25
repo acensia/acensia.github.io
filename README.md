@@ -20,12 +20,33 @@ Static GitHub Pages profile for Junhyeok Choi. No build step.
   - `kit.js`: procedural textures, materials, the reflection environment and the arm model.
   - `fx.js`: sparks, weld seams that cool, smoke, glows, bolts.
   - `main.js`: layout from the DOM, the arms' work cycle, the render loop.
+  - `boot.js`: picks the level and loads the rest only when it is wanted.
   There are no model or image files: everything is built in code. Without WebGL 2 the overlay is
   not added and the Research interests scene draws its own 2D arm. Reduced motion gets a still
-  scene. On a slow machine the overlay first drops resolution and shadows, then stops animating.
+  scene.
 - `vendor/three/`: three.js 0.169.0 and three addons (MIT, see `vendor/three/LICENSE`), loaded
   through the import map in `index.html`.
 - `benchmark/`: short URL that redirects to the report in the `awesome-mani-benchmark` submodule.
+
+## Effect levels
+
+The FX switch at the top of the page sets how much runs. The choice is remembered in the browser;
+`?fx=full`, `?fx=lite` or `?fx=off` in the address overrides it.
+
+| Level | What runs | CPU, one core = 100% |
+| --- | --- | --- |
+| Full | Four arms, shadows, smoke and steam, 60 frames a second, up to 1.75x pixel density | about 45 to 60% |
+| Lite | One arm a side working one at a time, no shadows or haze, 30 frames a second at 1x density, 10 while a seam only cools, nothing drawn while the arms rest. The hologram scene runs at about 20 frames a second | about 17 to 27% |
+| Off | three.js is not downloaded (about 770 KB less). The hologram scene draws its 2D arm and holds still until it is used or hovered | about 1% |
+
+The CPU figures are for the top of the page in headless Chromium at 1440x900 on a server with a
+workstation GPU, summed over all browser processes. They are for comparing the levels, not a
+prediction for a laptop.
+
+Without a saved choice the level is guessed: Off when the browser asks to save data, Lite on
+narrow or touch screens and on machines reporting four or fewer cores or 4 GB or less, Full
+otherwise. A software-only renderer gets Off. If frames come too slowly the overlay steps down by
+itself, Full to Lite and Lite to Off, without overwriting a saved choice.
 
 ## Still to fill in
 

@@ -102,7 +102,7 @@ export class Seams {
     this.head = (this.head + 1) % this.max;
     this.count = Math.min(this.max, this.count + 1);
   }
-  update(t) {
+  update(t, cool = 1) {                                // cool > 1 shortens the glow
     let nh = 0, nb = 0;
     for (let i = 0; i < this.count; i++) {
       const o = i * 3, age = t - this.d[o + 2], x = this.d[o], y = this.d[o + 1];
@@ -110,8 +110,8 @@ export class Seams {
         const s = age > 54 ? (60 - age) / 6 : 1;
         this.bead.put(nb++, x, y, 0.6, 1, 0, 6.5 * s, 6.5 * s, 1, 1, 1);
       }
-      if (age < 7) {
-        const k = Math.exp(-age * 0.75), w = Math.exp(-age * 5);
+      if (age * cool < 7) {
+        const k = Math.exp(-age * cool * 0.75), w = Math.exp(-age * cool * 5);
         this.hot.put(nh++, x, y, 0.9, 1, 0, 13 + 9 * w, 13 + 9 * w, 1.5 * k + w, 0.42 * k * k + 1.1 * w, 0.05 * k * k * k + 0.8 * w);
       }
     }

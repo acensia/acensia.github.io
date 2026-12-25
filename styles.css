@@ -101,8 +101,10 @@ body::after {
 
 .hud-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: 6px 16px;
   padding-top: 18px;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -115,6 +117,61 @@ body::after {
 .hud-top #kst {
   color: var(--holo);
   margin-left: 10px;
+}
+
+.hud-loc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+/* FX switch: how much of the 3D factory to run. It sits above the overlay so it can always be reached. */
+.fx-switch {
+  display: none;
+  position: relative;
+  z-index: 7;
+  align-items: center;
+  gap: 2px;
+}
+
+.js .fx-switch {
+  display: inline-flex;
+}
+
+.fx-label {
+  margin-right: 6px;
+}
+
+.fx-switch button {
+  all: unset;
+  cursor: pointer;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.fx-switch button + button {
+  margin-left: -1px;
+}
+
+.fx-switch button:hover {
+  color: var(--ink);
+}
+
+.fx-switch button[aria-pressed="true"] {
+  position: relative;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.fx-switch button:focus-visible {
+  outline: 2px solid var(--holo);
+  outline-offset: 2px;
 }
 
 .page {
