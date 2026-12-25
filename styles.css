@@ -40,18 +40,48 @@ body {
   line-height: 1.6;
 }
 
-/* Blueprint grid behind the top of the page, fading out before the lists begin */
+/* A wall of steel plate: seams every 260px, a rivet at each crossing, and a little grain. */
+body {
+  background-color: #080C12;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(160, 178, 196, 0.30) 0 1.6px, rgba(0, 0, 0, 0.55) 2px 3.4px, transparent 3.8px),
+    linear-gradient(rgba(0, 0, 0, 0.55) 0 2px, rgba(150, 170, 190, 0.07) 2px 3px, transparent 3px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 2px, rgba(150, 170, 190, 0.07) 2px 3px, transparent 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7  0 0 0 0 .8  0 0 0 0 .9  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
+  background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px;
+  background-position: -129px -129px, 0 0, 0 0, 0 0;
+}
+
+/* Work lights from above, and a hazard strip along the top edge of the page */
 body::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 620px;
+  height: 760px;
   background:
-    radial-gradient(900px 420px at 72% 0%, rgba(111, 227, 255, 0.10), transparent 70%),
-    linear-gradient(rgba(111, 227, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(111, 227, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px;
-  -webkit-mask-image: linear-gradient(#000 30%, transparent);
-  mask-image: linear-gradient(#000 30%, transparent);
+    repeating-linear-gradient(-45deg, #D49B14 0 14px, #0C0D0E 14px 28px) top / 100% 5px no-repeat,
+    radial-gradient(760px 420px at 28% 0%, rgba(160, 200, 255, 0.10), transparent 70%),
+    radial-gradient(820px 460px at 78% 0%, rgba(111, 227, 255, 0.09), transparent 70%);
+  pointer-events: none;
+}
+
+/* Darker toward the edges, the way a lens sees a dim hall */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: radial-gradient(ellipse 85% 80% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42));
+  pointer-events: none;
+}
+
+/* The WebGL factory overlay: above the page, never in the way of the pointer. */
+.factory {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -268,7 +298,8 @@ section p {
   border: 1px solid var(--line);
   background:
     radial-gradient(70% 90% at 70% 100%, rgba(111, 227, 255, 0.09), transparent 70%),
-    var(--panel);
+    linear-gradient(180deg, #0C141C, #090F16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(0, 0, 0, 0.4);
 }
 
 .js .workshop {
@@ -312,7 +343,8 @@ section p {
 .interest {
   position: relative;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: linear-gradient(180deg, #0D151E, #0A1018);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 10px 26px rgba(0, 0, 0, 0.35);
   padding: 14px 18px 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -327,7 +359,7 @@ section p {
 
 .interest.is-active {
   border-color: var(--holo);
-  box-shadow: inset 0 0 32px rgba(111, 227, 255, 0.08), 0 0 0 1px rgba(111, 227, 255, 0.18);
+  box-shadow: inset 0 0 32px rgba(111, 227, 255, 0.08), 0 0 0 1px rgba(111, 227, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.35);
 }
 
 .interest:has(.pick:focus-visible) {

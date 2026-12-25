@@ -27,6 +27,9 @@
     >
     <link rel="stylesheet" href="styles.css">
     <script>document.documentElement.classList.add('js');</script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
   </head>
   <body>
     <div class="hud-top">
@@ -292,5 +295,6 @@
       </footer>
     </main>
     <script src="workshop.js" defer></script>
+    <script type="module" src="factory/main.js"></script>
   </body>
 </html>

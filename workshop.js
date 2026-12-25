@@ -797,20 +797,39 @@
     label('GRIP ' + hand, 25, 67, 10.5, colors.muted, 'left');
   }
 
+  // What the 3D overlay (factory/main.js) needs to stand a real arm in this scene.
+  var shared = { where: where };
+  function share() {
+    var idle = !busy && !reduceQuery.matches ? 1 : 0;
+    shared.canvas = canvas; shared.u = u; shared.where = where; shared.slots = slots;
+    shared.Sx = S.x; shared.Sy = S.y; shared.L1 = L1; shared.L2 = L2; shared.GRIP = GRIP;
+    shared.a1 = arm.a1 + idle * 0.02 * Math.sin(time * 0.9);
+    shared.a2 = arm.a2 + idle * 0.04 * Math.sin(time * 0.7 + 1);
+    shared.grip = arm.grip; shared.slotY = slotY(); shared.padX = pad.x; shared.padY = padY(); shared.bench = bench;
+    shared.holoK = holo.k; shared.holoOn = holo.on;
+    window.__workshop = shared;
+    window.dispatchEvent(new Event('workshop:change'));
+  }
+
   function draw() {
     if (!S) return;
+    // With the overlay running, the arm, the cores and the projector are real 3D objects.
+    var solid = !(window.__factory3d && window.__factory3d.active);
     var dpr = canvas.width / W;
     ctx.setTransform(dpr * u, 0, 0, dpr * u, 0, 0);
     ctx.clearRect(0, 0, VW, VH);
     drawBench();
-    drawPad();
+    if (solid) drawPad();
     drawHologram();
-    for (var i = 0; i < N; i++) {
-      if (where[i] === 'slot') drawCore(slots[i], slotY(), false, false);
-      else if (where[i] === 'pad') drawCore(pad.x, padY(), holo.on, false);
+    if (solid) {
+      for (var i = 0; i < N; i++) {
+        if (where[i] === 'slot') drawCore(slots[i], slotY(), false, false);
+        else if (where[i] === 'pad') drawCore(pad.x, padY(), holo.on, false);
+      }
+      drawArm();
     }
-    drawArm();
     drawStatus();
+    share();
   }
 
   // ------------------------------------------------------------------ loop
