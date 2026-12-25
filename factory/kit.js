@@ -298,6 +298,38 @@ function linkGeometry(len, w0, w1, depth, bevel) {
   return tileUV(g, 1, 1);                                // extrude UVs come in scene units
 }
 
+// A flexible cable: a tube along a quadratic curve whose vertices are rewritten each frame.
+function makeCable(material, radius, segs = 12, sides = 6) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array((segs + 1) * sides * 3), nor = new Float32Array(pos.length), idx = [];
+  for (let i = 0; i < segs; i++) for (let j = 0; j < sides; j++) {
+    const a = i * sides + j, b = i * sides + (j + 1) % sides, c = a + sides, d = b + sides;
+    idx.push(a, c, b, b, c, d);
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  geo.setIndex(idx);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.castShadow = true; mesh.frustumCulled = false;
+  const c = new THREE.Vector3(), tan = new THREE.Vector3(), n = new THREE.Vector3(), b = new THREE.Vector3();
+  mesh.userData.update = function (p0, p1, p2, face) {
+    for (let i = 0; i <= segs; i++) {
+      const k = i / segs, m = 1 - k;
+      c.set(0, 0, 0).addScaledVector(p0, m * m).addScaledVector(p1, 2 * m * k).addScaledVector(p2, k * k);
+      tan.set(0, 0, 0).addScaledVector(p0, -2 * m).addScaledVector(p1, 2 * m - 2 * k).addScaledVector(p2, 2 * k).normalize();
+      n.crossVectors(tan, face).normalize(); b.crossVectors(tan, n);
+      for (let j = 0; j < sides; j++) {
+        const a = j / sides * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), o = (i * sides + j) * 3;
+        const nx = n.x * ca + b.x * sa, ny = n.y * ca + b.y * sa, nz = n.z * ca + b.z * sa;
+        nor[o] = nx; nor[o + 1] = ny; nor[o + 2] = nz;
+        pos[o] = c.x + nx * radius; pos[o + 1] = c.y + ny * radius; pos[o + 2] = c.z + nz * radius;
+      }
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.normal.needsUpdate = true;
+  };
+  return mesh;
+}
+
 // ----------------------------------------------------------------- the arm
 
 const _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3();
@@ -318,7 +350,7 @@ function aim(group, origin, dir, face) {
    side is +1 when the arm reaches toward +x. A floor arm stands on a pedestal below its shoulder;
    the others hang off a carriage behind the shoulder. */
 export function buildArm(mats, opts) {
-  const { L1, L2, s, tool, side = 1 } = opts;
+  const { L1, L2, s, tool, side = 1 } = opts, toolZ = opts.toolZ || 0;
   const root = new THREE.Group();
   const arm = { root, L1, L2, s, tool, side, toolLen: opts.toolLen || (tool === 'weld' ? 96 : tool === 'drive' ? 92 : 44) * s };
 
@@ -439,6 +471,9 @@ export function buildArm(mats, opts) {
   bin.add(cylZ(7 * s, 14 * s, 14), 'steel');
   arm.rod = bin.build(mats); root.add(arm.rod);
 
+  arm.cable = makeCable(mats.rubber, 3.6 * s); root.add(arm.cable);
+  const k0 = new THREE.Vector3(), k1 = new THREE.Vector3(), k2 = new THREE.Vector3(), ku = new THREE.Vector3(), kf = new THREE.Vector3();
+
   arm.E = new THREE.Vector3(); arm.W = new THREE.Vector3(); arm.tip = new THREE.Vector3();
   arm.S = new THREE.Vector3(); arm.face = new THREE.Vector3(0, 0, 1);
 
@@ -470,6 +505,7 @@ export function buildArm(mats, opts) {
     arm.E.set(S.x + L1 * Math.cos(a1), S.y + L1 * Math.sin(a1), S.z);
     arm.W.set(arm.E.x + L2 * Math.cos(a2), arm.E.y + L2 * Math.sin(a2), S.z);
     arm.tip.copy(arm.W).addScaledVector(axis, arm.toolLen);
+    arm.tip.z += toolZ;                                  // the hand hangs in front of the forearm
     arm.face.set(0, 0, 1);
     arm.place(axis);
   };
@@ -484,6 +520,7 @@ export function buildArm(mats, opts) {
     aim(arm.fore, arm.E, _b.subVectors(arm.W, arm.E), f);
     aim(arm.wrist, arm.W, _b, f);
     aim(arm.toolGroup, arm.W, axis, f);
+    arm.toolGroup.position.z += toolZ;
     // Strut: from a lug under the shoulder to a lug under the upper arm.
     const down = arm.upper.quaternion, lug = _c.set(0, 1, 0).applyQuaternion(down);
     const sign = lug.y > 0 ? -1 : 1;
@@ -493,6 +530,12 @@ export function buildArm(mats, opts) {
     const dir = _pd.subVectors(p1, p0);
     aim(arm.sleeve, p0, dir, f);
     aim(arm.rod, p1, dir.negate(), f);
+    // Cable: off the back of the upper arm, slack round the elbow, onto the forearm.
+    ku.set(0, 1, 0).applyQuaternion(arm.upper.quaternion); kf.set(0, 1, 0).applyQuaternion(arm.fore.quaternion);
+    k0.copy(S).addScaledVector(_a.subVectors(arm.E, S).normalize(), L1 * 0.78).addScaledVector(ku, 37 * s).addScaledVector(f, 9 * s);
+    k2.copy(arm.E).addScaledVector(_b.subVectors(arm.W, arm.E).normalize(), L2 * 0.2).addScaledVector(kf, 31 * s).addScaledVector(f, 9 * s);
+    k1.copy(arm.E).addScaledVector(ku.add(kf).normalize(), 78 * s).addScaledVector(f, 16 * s);
+    arm.cable.userData.update(k0, k1, k2, f);
   };
 
   arm.setGrip = function (g) {                           // 0 open, 1 closed on a core

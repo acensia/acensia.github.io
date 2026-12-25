@@ -52,7 +52,7 @@ function start() {
 
   const V = { vw: 0, vh: 0, docH: 0, scrollY: 0, s: 1, left: 0, right: 0, colL: 0, colR: 0, out: 160, mobile: false };
   const perf = { acc: 0, n: 0, level: 0 };
-  let boltItems = [], seamItems = [], rails = null, t = 0, last = 0, raf = 0, armScale = 0;
+  let boltItems = [], seamItems = [], rails = null, t = 0, last = 0, raf = 0, armScale = 0, steamAt = 2.5;
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
   // ------------------------------------------------------------ side arms
@@ -183,6 +183,10 @@ function start() {
 
     A.arm.reach(A.S, A.tip, A.axis, A.up);
     const tip = A.arm.tip;
+    // Amber beacon on the shoulder: steady at rest, bright while the carriage is travelling.
+    const hurry = Math.min(1, Math.abs(A.vy) / 500), pulse = 0.5 + 0.5 * Math.sin(t * 14 + A.phase);
+    const amber = 0.28 + hurry * (0.5 + 0.9 * pulse);
+    glows.add(A.S.x, A.S.y, A.S.z + 52 * s, 30 + 56 * hurry, amber, amber * 0.52, amber * 0.08);
 
     if (A.arm.socket) A.arm.socket.rotation.x = A.spin;
     if (it && !it.seam) {                                // the driver carries the bolt in its socket
@@ -224,7 +228,7 @@ function start() {
     const s = 0.7 * u;
     rig.arm = buildArm(mats, {
       L1: w.L1 * u, L2: w.L2 * u, s, tool: 'grip', toolLen: w.GRIP * u, side: 1, floor: true, floorDrop: (w.bench - w.Sy) * u,
-      fingerReach: 11 * u, gripOpen: 16.5 * u, gripClosed: 11.6 * u
+      fingerReach: 11 * u, gripOpen: 16.5 * u, gripClosed: 11.6 * u, toolZ: 21 * u
     });
     rig.group.add(rig.arm.root);
     rig.cores = w.where.map(() => {
@@ -263,8 +267,8 @@ function start() {
     for (let i = 0; i < rig.cores.length; i++) {
       const c = rig.cores[i], where = w.where[i];
       if (where === 'held') c.position.copy(rig.arm.tip);
-      else if (where === 'pad') c.position.set(ox + w.padX * u, -(oy + w.padY * u), z);
-      else c.position.set(ox + w.slots[i] * u, -(oy + w.slotY * u), z);
+      else if (where === 'pad') c.position.set(ox + w.padX * u, -(oy + w.padY * u), z + 21 * u);
+      else c.position.set(ox + w.slots[i] * u, -(oy + w.slotY * u), z + 21 * u);
       c.userData.lamp.material = where === 'held' || (where === 'pad' && w.holoOn) ? coreLit : coreIdle;
     }
     const k = w.holoK;
@@ -288,6 +292,13 @@ function start() {
       if (!V.mobile && !photo && q.l - V.left < 60) sides.push(['L', q.l + inset]);
       if (photo || V.right - q.r < 60) sides.push(['R', q.r - inset]);
       for (const [side, x] of sides) for (const y of [q.t + inset, q.b - inset]) list.push({ el, side, x, y });
+    });
+    // End caps in the gutters, so the drivers have work beside every section: one bolt past the
+    // end of each heading rule and one at each end of a section's welded spine.
+    document.querySelectorAll('main h2').forEach(h => { const q = R(h); list.push({ el: null, side: 'R', x: q.r + 13, y: q.t + q.h / 2 }); });
+    if (!V.mobile) document.querySelectorAll('main section').forEach(sec => {
+      const q = R(sec), x = V.left - 22;
+      list.push({ el: null, side: 'L', x, y: q.t - 8 }, { el: null, side: 'L', x, y: q.t + 16 + Math.min(q.h - 8, 140) });
     });
     list.forEach((it, i) => {
       const old = was[i];
@@ -382,6 +393,16 @@ function start() {
       if (a.cy !== null && b.cy !== null && a.cy > b.cy - gap) { const mid = (a.cy + b.cy) / 2; a.cy = mid - gap / 2; b.cy = mid + gap / 2; }
     }
     updateRig();
+    // Now and then a rail vents steam toward the page.
+    if (t > steamAt) {
+      steamAt = t + 3.5 + Math.random() * 5;
+      const dir = V.mobile || Math.random() < 0.5 ? -1 : 1, x = (dir > 0 ? V.colL : V.colR) + dir * 10 * V.s;
+      const y = -(V.scrollY + V.vh * (0.15 + 0.7 * Math.random()));
+      for (let i = 0; i < 9; i++) {
+        const far = Math.random();                         // spread along the jet so it reads as a wisp, not a ball
+        smoke.emit(x + dir * far * 70, y + (Math.random() - 0.5) * 10, 20, dir * (60 + far * 150), (Math.random() - 0.5) * 40, 0.75);
+      }
+    }
     sparks.update(dt); smoke.update(dt); seams.update(t);
     glows.end();
     render();

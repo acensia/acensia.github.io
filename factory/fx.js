@@ -121,35 +121,36 @@ export class Seams {
 }
 
 export class Smoke {
-  constructor(scene, tex, max = 80) {
+  constructor(scene, tex, max = 140) {
     this.q = new Quads(scene, additive(tex.puff), max, 2);
-    this.p = new Float32Array(max * 6);                  // x y z vx life ttl
+    this.p = new Float32Array(max * 8);                  // x y z vx life ttl vy strength
     this.n = 0; this.max = max;
   }
-  emit(x, y, z) {
+  emit(x, y, z, vx = (Math.random() - 0.5) * 70, vy = 52, strength = 1) {
     if (this.n >= this.max) return;
-    const o = this.n++ * 6;
+    const o = this.n++ * 8;
     this.p[o] = x + (Math.random() - 0.5) * 14; this.p[o + 1] = y; this.p[o + 2] = z + 6;
-    this.p[o + 3] = (Math.random() - 0.5) * 70;
+    this.p[o + 3] = vx; this.p[o + 6] = vy; this.p[o + 7] = strength;
     this.p[o + 4] = this.p[o + 5] = 1.6 + Math.random() * 1.4;
   }
   update(dt) {
     const p = this.p;
     let i = 0;
     while (i < this.n) {
-      const o = i * 6;
+      const o = i * 8;
       p[o + 4] -= dt;
       if (p[o + 4] <= 0) {
-        const last = --this.n * 6;
-        for (let k = 0; k < 6; k++) p[o + k] = p[last + k];
+        const last = --this.n * 8;
+        for (let k = 0; k < 8; k++) p[o + k] = p[last + k];
         continue;
       }
-      p[o + 3] += (Math.random() - 0.5) * 220 * dt;
-      p[o] += p[o + 3] * dt; p[o + 1] += 52 * dt; p[o + 2] += 12 * dt;
+      p[o + 3] = (p[o + 3] + (Math.random() - 0.5) * 220 * dt) * (1 - 0.9 * dt);
+      p[o + 6] += (52 - p[o + 6]) * Math.min(1, dt * 1.5);          // it all ends up rising
+      p[o] += p[o + 3] * dt; p[o + 1] += p[o + 6] * dt; p[o + 2] += 12 * dt;
       i++;
     }
     for (i = 0; i < this.n; i++) {
-      const o = i * 6, f = 1 - p[o + 4] / p[o + 5], size = 26 + 150 * f, a = Math.sin(Math.PI * Math.min(1, f * 1.15)) * 0.02;
+      const o = i * 8, f = 1 - p[o + 4] / p[o + 5], size = 26 + 150 * f, a = Math.sin(Math.PI * Math.min(1, f * 1.15)) * 0.02 * p[o + 7];
       this.q.put(i, p[o], p[o + 1], p[o + 2], 1, 0, size, size, a, a * 1.1, a * 1.25);
     }
     this.q.commit(this.n);
